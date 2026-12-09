@@ -1,10 +1,32 @@
 // Create crawlable static entries, keeping preview builds out of search.
 const { mkdirSync, readFileSync, rmSync, writeFileSync } = require("node:fs");
+const { createHash } = require("node:crypto");
 const path = require("node:path");
 const pages = require("../src/seo-pages.json");
 
 const build = path.resolve(__dirname, "../build");
-const template = readFileSync(path.join(build, "index.html"), "utf8");
+const hash = (content) => "sha384-" + createHash("sha384").update(content).digest("base64");
+const scriptHashes = new Set();
+let bundles = 0;
+const template = readFileSync(path.join(build, "index.html"), "utf8")
+  .replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi, (tag, attrs, content) => {
+    if (/\btype="application\/ld\+json"/i.test(attrs)) return tag;
+    const source = /\bsrc="(\/static\/js\/[\w.-]+\.js)"/i.exec(attrs);
+    if (source) {
+      const integrity = hash(readFileSync(path.join(build, source[1])));
+      scriptHashes.add(integrity);
+      bundles++;
+      return `<script${attrs} integrity="${integrity}"></script>`;
+    }
+    if (/\bsrc\s*=/i.test(attrs)) throw new Error("Unexpected script in built HTML: " + tag);
+    scriptHashes.add(hash(content));
+    return tag;
+  });
+if (!bundles) throw new Error("No local JavaScript bundle found in the built HTML.");
+// Trust this build's scripts, not arbitrary scripts injected by the host.
+const trusted = [...scriptHashes].map((value) => `'${value}'`).join(" ");
+writeFileSync(path.join(build, "_headers"),
+  `/*\n  Content-Security-Policy: script-src 'strict-dynamic' ${trusted} 'self' https://www.googletagmanager.com\n`);
 const supplied = (process.env.REACT_APP_SITE_URL || "").trim();
 const origin = supplied ? new URL(supplied) : null;
 if (origin && (origin.protocol !== "https:" || origin.pathname !== "/" || origin.search || origin.hash || origin.username || origin.password)) {

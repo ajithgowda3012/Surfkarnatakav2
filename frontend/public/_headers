@@ -1,4 +1,0 @@
-# Allow the app bundle, inline theme initializer in public/index.html, and optional GA4.
-# Update the SHA-256 hash if the theme initializer changes.
-/*
-  Content-Security-Policy: script-src 'self' 'sha256-/zhpb5ufvS6JT5KUXqSCaqscibJ2A97izhoLe20CRmw=' https://www.googletagmanager.com
