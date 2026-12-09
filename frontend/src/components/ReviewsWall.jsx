@@ -1,9 +1,8 @@
 import { ExternalLink, Star } from "lucide-react";
-import MotionRail, { MotionRailControl, useMotionRail } from "@/components/MotionRail";
+import MotionRail from "@/components/MotionRail";
 import { FEATURED_GOOGLE_REVIEWS, GOOGLE_REVIEWS_URL } from "@/site.config";
 
 const ReviewsWall = () => {
-  const [paused, setPaused] = useMotionRail();
   return (
     <section className="border-y border-appborder bg-app py-14 md:py-20" data-testid="reviews-section" aria-labelledby="surf-reviews-heading">
       <div className="mx-auto max-w-7xl px-5 md:px-10">
@@ -17,12 +16,10 @@ const ReviewsWall = () => {
             <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer" data-testid="read-all-reviews-google-btn" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-appborder bg-surface px-4 py-2 text-sm font-semibold text-strong hover:border-brand hover:text-brand">
               Read all reviews on Google <ExternalLink className="h-4 w-4" aria-hidden="true" />
             </a>
-            <MotionRailControl paused={paused} onToggle={() => setPaused(!paused)} label="reviews" className="border-appborder bg-surface text-strong focus-visible:outline-brand" />
           </div>
         </div>
         <div className="mt-6 md:mt-8">
           <MotionRail
-            paused={paused}
             variant="reviews"
             label="Selected Google reviews"
             items={FEATURED_GOOGLE_REVIEWS}

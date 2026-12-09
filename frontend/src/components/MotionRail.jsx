@@ -1,32 +1,33 @@
-import { useState } from "react";
-import { Pause, Play } from "lucide-react";
+import { useId, useState } from "react";
 
-export const useMotionRail = () => useState(false);
+export default function MotionRail({ items, renderItem, variant, label }) {
+  const id = useId();
+  const [paused, setPaused] = useState(false);
+  const toggle = () => {
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setPaused((value) => !value);
+    }
+  };
 
-export function MotionRailControl({ paused, onToggle, label, className = "" }) {
-  const Icon = paused ? Play : Pause;
-  return (
-    <button
-      type="button"
-      className={`motion-rail__control inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full border px-3 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${className}`}
-      aria-label={`${paused ? "Resume" : "Pause"} ${label}`}
-      onClick={onToggle}
-    >
-      <Icon className="h-4 w-4" aria-hidden="true" />
-      <span>{paused ? "Play" : "Pause"}</span>
-    </button>
-  );
-}
-
-export default function MotionRail({ paused, items, renderItem, variant, label }) {
   return (
     <div
       className={`motion-rail motion-rail--${variant}`}
       data-paused={String(paused)}
       role="region"
       aria-label={label}
-      tabIndex={variant === "reviews" ? 0 : undefined}
+      aria-describedby={id}
+      tabIndex={0}
+      onClick={toggle}
+      onKeyDown={(event) => {
+        if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) {
+          event.preventDefault();
+          if (!event.repeat) toggle();
+        }
+      }}
     >
+      <span className="sr-only" id={id}>
+        Tap the strip, or press Enter or Space when focused, to pause or resume motion.
+      </span>
       <div className="motion-rail__track">
         {[0, 1, 2, 3].map((copy) => (
           <ul

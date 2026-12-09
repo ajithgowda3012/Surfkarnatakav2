@@ -5,7 +5,7 @@ import { ArrowUpRight, Waves, ChevronDown } from "lucide-react";
 import Seo from "@/components/Seo";
 import Reveal from "@/components/Reveal";
 import ReviewsWall from "@/components/ReviewsWall";
-import MotionRail, { MotionRailControl, useMotionRail } from "@/components/MotionRail";
+import MotionRail from "@/components/MotionRail";
 import { WhatsAppButton, LinkButton } from "@/components/Buttons";
 import { useTheme } from "@/context/ThemeContext";
 import {
@@ -72,12 +72,9 @@ const Hero = () => {
   );
 };
 
-const EditorialMarquee = () => {
-  const [paused, setPaused] = useMotionRail();
-  return (
+const EditorialMarquee = () => (
     <div className="editorial-band border-y border-[var(--accent)]/10 bg-[var(--secondary)]" data-testid="editorial-marquee">
       <MotionRail
-        paused={paused}
         variant="editorial"
         label="SurfKarnataka highlights"
         items={MARQUEE_ITEMS}
@@ -87,10 +84,8 @@ const EditorialMarquee = () => {
           </li>
         )}
       />
-      <MotionRailControl paused={paused} onToggle={() => setPaused(!paused)} label="highlights" className="editorial-band__control border-[#2a1a0e]/40 bg-[#ffe4a5] text-[#2a1a0e] focus-visible:outline-[#2a1a0e]" />
     </div>
-  );
-};
+ );
 
 const Intro = () => (
   <section className="relative overflow-hidden py-14 md:py-20">

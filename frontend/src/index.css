@@ -274,17 +274,15 @@
   .floating-actions .wa-pulse { animation: none; }
 }
 
-.editorial-band { display: flex; align-items: center; gap: .25rem; padding: .55rem 1rem .55rem 0; }
-.motion-rail { min-width: 0; overflow: hidden; }
-.motion-rail--editorial { flex: 1; }
+.editorial-band { padding: .55rem 0; }
+.motion-rail { min-width: 0; overflow: hidden; cursor: pointer; }
 .motion-rail__track { display: flex; width: max-content; animation: rail-glide 31s linear infinite; }
 .motion-rail--reviews .motion-rail__track { animation-duration: 46s; }
 @keyframes rail-glide { to { transform: translateX(-25%); } }
 .motion-rail__group { display: flex; flex: 0 0 auto; align-items: stretch; gap: 1rem; padding: 0 1rem 0 0; margin: 0; list-style: none; }
 .motion-rail__editorial-item { display: flex; align-items: center; gap: 1.5rem; white-space: nowrap; padding: .35rem .6rem; }
 .review-card { flex: 0 0 auto; width: clamp(14rem, 75vw, 20rem); }
-.motion-rail--reviews:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
-.motion-rail--reviews:focus-within:not([data-paused="true"]) .motion-rail__track { animation-play-state: paused; }
+.motion-rail:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
 @media (hover: hover) and (pointer: fine) {
   .motion-rail:hover .motion-rail__track { animation-play-state: paused; }
 }
@@ -292,14 +290,12 @@
 .motion-rail[data-paused="true"] .motion-rail__track { animation: none; }
 .motion-rail[data-paused="true"] [data-copy="true"] { display: none; }
 @media (max-width: 767px) {
-  /* Keep the banner's pause control clear of the lower-right social buttons. */
-  .editorial-band { padding-right: .15rem; padding-left: .5rem; }
-  .editorial-band__control { order: -1; }
   .motion-rail--editorial .motion-rail__track { animation-duration: 25s; }
   .motion-rail--reviews .motion-rail__track { animation-duration: 34s; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .motion-rail__control, .motion-rail [data-copy="true"] { display: none !important; }
+  .motion-rail [data-copy="true"] { display: none !important; }
+  .motion-rail { cursor: auto; }
   .motion-rail, .motion-rail[data-paused="true"] { overflow-x: auto; }
   .motion-rail .motion-rail__track { animation: none !important; }
   .motion-rail--editorial .motion-rail__track { width: auto; }
