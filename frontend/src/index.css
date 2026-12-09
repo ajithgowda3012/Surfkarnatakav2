@@ -244,3 +244,21 @@
               linear-gradient(145deg, #5437ba 8%, #9c227f 42%, #c42460 72%);
 }
 .instagram-brand-icon svg { filter: drop-shadow(0 1px 2px rgba(40, 10, 29, .55)); }
+
+.site-skip-link {
+  position: fixed;
+  z-index: 70;
+  inset: 0 auto auto 1rem;
+  transform: translateY(-150%);
+  border-radius: .75rem;
+  background: #241815;
+  color: #fff;
+  padding: .75rem 1rem;
+  font-weight: 700;
+}
+.site-skip-link:focus {
+  top: .75rem;
+  transform: none;
+  outline: 2px solid #ffd18f;
+  outline-offset: 2px;
+}

@@ -16,7 +16,7 @@ Almost everything lives in **`frontend/src/site.config.js`**:
 | Learning journey steps | `LEARNING_JOURNEY` |
 | "Why SurfKarnataka" highlights | `HIGHLIGHTS` |
 | Gallery photos and categories | `GALLERY`, `GALLERY_CATEGORIES` |
-| Reviews (paste genuine Google reviews as `{ name, text }`) | `REVIEWS` |
+| Verified review excerpt and source link | `FEATURED_GOOGLE_REVIEW` |
 | Instructor profiles (add real `{ name, bio, experience, photo }`) | `INSTRUCTORS` |
 
 Fields left empty (`null` / `[]`) display an honest "to be confirmed" placeholder on

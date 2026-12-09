@@ -62,8 +62,22 @@ function App() {
         <BrowserRouter>
         <ScrollManager />
         <div className="flex min-h-screen flex-col">
+          <a
+            href="#main-content"
+            className="site-skip-link"
+            onClick={(event) => {
+              const main = document.getElementById("main-content");
+              if (!main) return;
+              event.preventDefault();
+              main.focus({ preventScroll: true });
+              if (window.__lenis) window.__lenis.scrollTo(main, { immediate: true, offset: -120 });
+              else main.scrollIntoView({ block: "start", behavior: "instant" });
+            }}
+          >
+            Skip to content
+          </a>
           <Header />
-          <main className="flex-1">
+          <main id="main-content" tabIndex={-1} className="flex-1 scroll-mt-[120px]">
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/lessons" element={<Lessons />} />

@@ -2,14 +2,15 @@ import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import Marquee from "react-fast-marquee";
 import { motion, useScroll, useTransform, AnimatePresence, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Waves, ChevronDown } from "lucide-react";
+import { ArrowUpRight, Waves, ChevronDown, ExternalLink } from "lucide-react";
 import Seo from "@/components/Seo";
 import Reveal from "@/components/Reveal";
 import ReviewsWall from "@/components/ReviewsWall";
-import { WhatsAppButton } from "@/components/Buttons";
+import { WhatsAppButton, LinkButton } from "@/components/Buttons";
 import { useTheme } from "@/context/ThemeContext";
 import {
   BUSINESS,
+  FEATURED_GOOGLE_REVIEW,
   EXPERIENCES,
   LEARNING_JOURNEY,
   MARQUEE_ITEMS,
@@ -18,14 +19,6 @@ import {
   img,
 } from "@/site.config";
 import { trackEvent } from "@/lib/analytics";
-
-const lineReveal = {
-  hidden: { y: "112%" },
-  visible: (i) => ({
-    y: "0%",
-    transition: { duration: 1, delay: 0.3 + i * 0.16, ease: [0.22, 1, 0.36, 1] },
-  }),
-};
 
 const Hero = () => {
   const ref = useRef(null);
@@ -38,58 +31,57 @@ const Hero = () => {
   const heroSrc = dark ? IMAGES.heroDark : IMAGES.hero;
 
   return (
-    <section ref={ref} className="noise relative flex min-h-[92svh] items-end overflow-hidden bg-[var(--accent)]">
+    <section ref={ref} className="noise relative flex min-h-[min(86svh,46rem)] items-end overflow-hidden bg-[var(--accent)]">
       <motion.div style={reduceMotion ? undefined : { y, scale }} className="absolute inset-0">
         <img
           key={heroSrc}
-          src={img(heroSrc, 2200)}
-          srcSet={`${img(heroSrc, 900)} 900w, ${img(heroSrc, 1600)} 1600w, ${img(heroSrc, 2200)} 2200w`}
+          src={img(heroSrc, 1600)}
+          srcSet={`${img(heroSrc, 640)} 640w, ${img(heroSrc, 900)} 900w, ${img(heroSrc, 1600)} 1600w, ${img(heroSrc, 2200)} 2200w`}
           sizes="100vw"
           alt={dark ? "Surfer riding a wave at sunset" : "Surfer riding a golden morning wave"}
           className="h-full w-full object-cover"
           fetchPriority="high"
         />
       </motion.div>
-      <div className="absolute inset-0 bg-black/35" aria-hidden="true" />
+      <div className="absolute inset-0 bg-black/45" aria-hidden="true" />
       <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-black/50 to-transparent" aria-hidden="true" />
-      <div className="relative mx-auto w-full max-w-7xl px-5 pb-20 pt-44 md:px-10 md:pb-24">
-        <motion.p
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2, duration: 0.9 }}
-          className="mb-6 text-xs font-semibold uppercase tracking-[0.34em] text-[var(--secondary)] md:text-sm"
-        >
+      <div className="relative mx-auto w-full max-w-7xl px-5 pb-12 pt-32 md:px-10 md:pb-20 md:pt-40">
+        <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-amber-200 md:text-sm">
+          Find Your Wave
+        </p>
+        <h1 className="max-w-[16ch] font-display text-5xl font-medium leading-[0.96] tracking-tight text-white sm:text-6xl md:text-7xl">
           Beginner-friendly surf lessons in Gokarna
-        </motion.p>
-        <h1 className="font-display text-6xl font-medium leading-[0.92] tracking-tight text-white sm:text-7xl md:text-8xl">
-          {["Find Your Wave.", "Discover Your", "Freedom."].map((line, i) => (
-            <span key={line} className="block overflow-hidden pb-1.5">
-              <motion.span
-                custom={i}
-                variants={lineReveal}
-                initial="hidden"
-                animate="visible"
-                className="block"
-              >
-                {line}
-              </motion.span>
-            </span>
-          ))}
         </h1>
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.05, duration: 0.9 }}
-          className="mt-9 flex flex-wrap items-center gap-4"
-        >
+        <div className="mt-7 flex flex-wrap items-center gap-3">
           <WhatsAppButton
             label="Check availability on WhatsApp"
             source="hero"
             tone="light"
             testId="hero-book-session-btn"
-            className="px-8 py-4 text-base"
           />
-        </motion.div>
+          <LinkButton
+            to="/lessons"
+            label="Compare lessons"
+            tone="outlineLight"
+            testId="hero-compare-lessons"
+          />
+        </div>
+        <figure className="mt-5 max-w-lg rounded-2xl border border-white/25 bg-black/65 px-4 py-3 text-white">
+          <blockquote className="text-sm leading-relaxed">“{FEATURED_GOOGLE_REVIEW.quote}”</blockquote>
+          <figcaption className="mt-1 text-xs leading-relaxed text-white/90">
+            {FEATURED_GOOGLE_REVIEW.name} ·{" "}
+            <a
+              href={FEATURED_GOOGLE_REVIEW.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="hero-featured-google-review"
+              aria-label={`Read ${FEATURED_GOOGLE_REVIEW.name}’s review on Google Maps (opens in a new tab)`}
+              className="inline-flex items-center gap-1 underline underline-offset-2 hover:text-amber-100"
+            >
+              Google review <ExternalLink className="h-3 w-3" aria-hidden="true" />
+            </a>
+          </figcaption>
+        </figure>
       </div>
     </section>
   );
