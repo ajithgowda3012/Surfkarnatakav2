@@ -27,6 +27,9 @@ the Surf Lessons page. Fill them in `site.config.js` when the business confirms 
 Photos are URLs in `site.config.js` (`IMAGES`, `EXPERIENCES[].image`, `GALLERY`).
 Swap a URL and it updates everywhere the photo is used. Keep images landscape/portrait
 as indicated by the `ratio` field in `GALLERY` for a tidy grid.
+The Lessons and Contact hero backgrounds and the Home learning-step photos are
+self-hosted illustrative WebP assets in `frontend/public/assets/scenes/`. They do
+not depict actual SurfKarnataka guests or facilities.
 
 ## Environment variables
 

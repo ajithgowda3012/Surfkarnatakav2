@@ -11,9 +11,9 @@ const FloatingActions = () => (
       data-testid="floating-instagram-btn"
       aria-label="SurfKarnataka on Instagram — see our gallery and profile"
       onClick={() => trackEvent("instagram_click", { source: "floating_button" })}
-      className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent)] text-[var(--accent-text)] shadow-lg transition-transform duration-300 hover:scale-105"
+      className="inline-flex h-12 w-12 items-center justify-center rounded-full instagram-brand-icon text-white shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand transition-transform duration-300 hover:scale-105"
     >
-      <Instagram className="h-5 w-5" />
+      <Instagram className="h-6 w-6" strokeWidth={2.25} aria-hidden="true" />
     </a>
     <a
       href={waLink(GENERAL_MESSAGE)}

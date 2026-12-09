@@ -180,3 +180,67 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Decorative photography sits behind readable copy, never behind controls. */
+.photo-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #201714;
+  color: #fff8ee;
+}
+.hero-backdrop, .hero-backdrop img, .hero-backdrop::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero-backdrop { z-index: -1; pointer-events: none; }
+.hero-backdrop img { object-fit: cover; object-position: 62% 54%; }
+.hero-backdrop--contact img { object-position: 66% 51%; }
+.hero-backdrop::after {
+  content: "";
+  background: linear-gradient(90deg, rgba(25,16,14,.94) 0%, rgba(25,16,14,.83) 31%, rgba(25,16,14,.60) 58%, rgba(25,16,14,.13) 100%),
+              linear-gradient(180deg, rgba(25,16,14,.32), transparent 34%, rgba(25,16,14,.27));
+}
+@media (max-width: 767px) {
+  .hero-backdrop img { object-position: 72% 42%; }
+  .hero-backdrop--contact img { object-position: 74% 50%; }
+  .hero-backdrop::after {
+    background: linear-gradient(180deg, rgba(25,16,14,.30) 0%, rgba(25,16,14,.38) 22%, rgba(25,16,14,.85) 57%, rgba(25,16,14,.97) 100%);
+  }
+}
+
+.journey-photo-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 19rem;
+  padding-top: 6.5rem;
+  background: #261b16;
+}
+.journey-photo-card__image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 10rem;
+  object-fit: cover;
+  object-position: center 42%;
+}
+.journey-photo-card::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 10rem;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 18%, rgba(38,27,22,.65) 63%, #261b16 99%);
+}
+
+.instagram-brand-icon {
+  background: radial-gradient(ellipse at 26% 118%, #f9c45d 2%, #e27639 34%, transparent 63%),
+              linear-gradient(145deg, #5437ba 8%, #9c227f 42%, #c42460 72%);
+}
+.instagram-brand-icon svg { filter: drop-shadow(0 1px 2px rgba(40, 10, 29, .55)); }

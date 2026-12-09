@@ -274,10 +274,11 @@ const Journey = () => (
       <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
         {LEARNING_JOURNEY.map((step, i) => (
           <Reveal key={step.title} delay={0.06 * i} className="h-full">
-            <div data-testid={`journey-step-${i + 1}`} className="flex h-full flex-col rounded-2xl border border-appborder bg-surface p-6 transition-colors duration-300 hover:border-brand">
-              <span className="font-display text-4xl italic text-brand">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="mt-4 font-display text-lg font-medium leading-snug tracking-tight text-strong">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{step.text}</p>
+            <div data-testid={`journey-step-${i + 1}`} className="journey-photo-card flex h-full flex-col rounded-2xl border border-appborder p-6 transition-colors duration-300 hover:border-brand">
+              <img className="journey-photo-card__image" src={`/assets/scenes/journey-${i + 1}.webp`} alt="" width="520" height="455" loading="lazy" decoding="async" />
+              <span className="relative font-display text-4xl italic text-[#ffbf86]">{String(i + 1).padStart(2, "0")}</span>
+              <h3 className="relative mt-4 font-display text-xl font-medium leading-snug tracking-tight text-[#fff8ee]">{step.title}</h3>
+              <p className="relative mt-2 text-sm leading-relaxed text-[#f5e4d5]">{step.text}</p>
             </div>
           </Reveal>
         ))}

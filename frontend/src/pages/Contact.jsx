@@ -8,6 +8,7 @@ import {
   Send,
 } from "lucide-react";
 import Seo from "@/components/Seo";
+import HeroBackdrop from "@/components/HeroBackdrop";
 import Reveal from "@/components/Reveal";
 import { BUSINESS, EXPERIENCES, waLink, bookingMessage } from "@/site.config";
 import { trackEvent } from "@/lib/analytics";
@@ -73,8 +74,9 @@ const Contact = () => {
     <>
       <Seo page="/contact" />
 
-      <section className="noise relative overflow-hidden bg-[var(--accent)] pb-20 pt-40 text-white md:pb-28 md:pt-56">
-        <div className="mx-auto max-w-7xl px-5 md:px-10">
+      <section className="photo-hero pb-20 pt-40 md:pb-28 md:pt-56">
+        <HeroBackdrop scene="contact" />
+        <div className="relative mx-auto max-w-7xl px-5 md:px-10">
           <Reveal><p className="eyebrow text-[var(--secondary)]">Contact</p></Reveal>
           <Reveal delay={0.1}>
             <h1 className="mt-6 max-w-3xl font-display text-5xl font-medium leading-[0.92] tracking-tight md:text-7xl">

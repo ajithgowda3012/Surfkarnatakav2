@@ -267,7 +267,7 @@ export const LEARNING_JOURNEY = [
 ];
 
 // ── What to carry / what we provide (realistic defaults — confirm with business) ──
-export const TO_CARRY = ["Swimwear & a towel", "Reef-safe sunscreen", "Drinking water", "A change of clothes"];
+export const TO_CARRY = ["Swimwear & a towel", "Reef-safe sunscreen", "A change of clothes"];
 export const WE_PROVIDE = ["Surfboard & leash", "Rash guard", "An instructor in the water with you"];
 
 export const NAV_LINKS = [

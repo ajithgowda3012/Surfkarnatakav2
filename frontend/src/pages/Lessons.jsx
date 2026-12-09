@@ -1,5 +1,6 @@
 import { Waves, Backpack, CheckCircle2 } from "lucide-react";
 import Seo from "@/components/Seo";
+import HeroBackdrop from "@/components/HeroBackdrop";
 import Reveal from "@/components/Reveal";
 import { WhatsAppButton } from "@/components/Buttons";
 import { EXPERIENCES, TO_CARRY, WE_PROVIDE, formatLessonPrice, img } from "@/site.config";
@@ -159,8 +160,9 @@ const Essentials = () => (
 const Lessons = () => (
   <>
     <Seo page="/lessons" />
-    <section className="noise relative overflow-hidden bg-[var(--accent)] pb-16 pt-40 text-[var(--accent-text)] md:pb-20 md:pt-56">
-      <div className="mx-auto max-w-7xl px-5 md:px-10">
+    <section className="photo-hero pb-16 pt-40 md:pb-20 md:pt-56">
+      <HeroBackdrop scene="lessons" />
+      <div className="relative mx-auto max-w-7xl px-5 md:px-10">
         <Reveal><p className="eyebrow text-[var(--secondary)]">Surf Lessons in Gokarna</p></Reveal>
         <Reveal delay={0.1}>
           <h1 className="mt-6 max-w-3xl font-display text-5xl font-medium leading-[0.92] tracking-tight md:text-7xl">
@@ -168,13 +170,13 @@ const Lessons = () => (
           </h1>
         </Reveal>
         <Reveal delay={0.2}>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--accent-text)]/85 md:text-lg">
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/90 md:text-lg">
             Compare a first surf lesson with our 3-day and 5-day courses.
             Ask us on WhatsApp about availability and other lesson options.
           </p>
         </Reveal>
         <Reveal delay={0.3}>
-          <div className="mt-8 flex items-center gap-2 text-sm text-[var(--accent-text)]/70">
+          <div className="mt-8 flex items-center gap-2 text-sm text-white/80">
             <Waves className="h-4 w-4 text-[var(--secondary)]" aria-hidden="true" />
             Gokarna · Karnataka · Arabian Sea
           </div>
