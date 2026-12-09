@@ -1,16 +1,15 @@
 import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
-import Marquee from "react-fast-marquee";
 import { motion, useScroll, useTransform, AnimatePresence, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Waves, ChevronDown, ExternalLink } from "lucide-react";
+import { ArrowUpRight, Waves, ChevronDown } from "lucide-react";
 import Seo from "@/components/Seo";
 import Reveal from "@/components/Reveal";
 import ReviewsWall from "@/components/ReviewsWall";
+import MotionRail, { MotionRailControl, useMotionRail } from "@/components/MotionRail";
 import { WhatsAppButton, LinkButton } from "@/components/Buttons";
 import { useTheme } from "@/context/ThemeContext";
 import {
   BUSINESS,
-  FEATURED_GOOGLE_REVIEW,
   EXPERIENCES,
   LEARNING_JOURNEY,
   MARQUEE_ITEMS,
@@ -31,7 +30,7 @@ const Hero = () => {
   const heroSrc = dark ? IMAGES.heroDark : IMAGES.hero;
 
   return (
-    <section ref={ref} className="noise relative flex min-h-[min(86svh,46rem)] items-end overflow-hidden bg-[var(--accent)]">
+    <section ref={ref} className="noise relative flex min-h-[min(90svh,45rem)] items-end overflow-hidden bg-[var(--accent)]">
       <motion.div style={reduceMotion ? undefined : { y, scale }} className="absolute inset-0">
         <img
           key={heroSrc}
@@ -47,10 +46,12 @@ const Hero = () => {
       <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-black/50 to-transparent" aria-hidden="true" />
       <div className="relative mx-auto w-full max-w-7xl px-5 pb-12 pt-32 md:px-10 md:pb-20 md:pt-40">
         <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-amber-200 md:text-sm">
-          Find Your Wave
-        </p>
-        <h1 className="max-w-[16ch] font-display text-5xl font-medium leading-[0.96] tracking-tight text-white sm:text-6xl md:text-7xl">
           Beginner-friendly surf lessons in Gokarna
+        </p>
+        <h1 className="font-display text-5xl font-medium leading-[0.92] tracking-tight text-white sm:text-7xl md:text-8xl">
+          <span className="block">Find Your Wave.</span>
+          <span className="block">Discover Your</span>
+          <span className="block">Freedom.</span>
         </h1>
         <div className="mt-7 flex flex-wrap items-center gap-3">
           <WhatsAppButton
@@ -66,40 +67,30 @@ const Hero = () => {
             testId="hero-compare-lessons"
           />
         </div>
-        <figure className="mt-5 max-w-lg rounded-2xl border border-white/25 bg-black/65 px-4 py-3 text-white">
-          <blockquote className="text-sm leading-relaxed">“{FEATURED_GOOGLE_REVIEW.quote}”</blockquote>
-          <figcaption className="mt-1 text-xs leading-relaxed text-white/90">
-            {FEATURED_GOOGLE_REVIEW.name} ·{" "}
-            <a
-              href={FEATURED_GOOGLE_REVIEW.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-testid="hero-featured-google-review"
-              aria-label={`Read ${FEATURED_GOOGLE_REVIEW.name}’s review on Google Maps (opens in a new tab)`}
-              className="inline-flex items-center gap-1 underline underline-offset-2 hover:text-amber-100"
-            >
-              Google review <ExternalLink className="h-3 w-3" aria-hidden="true" />
-            </a>
-          </figcaption>
-        </figure>
       </div>
     </section>
   );
 };
 
-const EditorialMarquee = () => (
-  <div className="border-y border-[var(--accent)]/10 bg-[var(--secondary)] py-4" data-testid="editorial-marquee">
-    <Marquee speed={32} gradient={false} pauseOnHover className="editorial-marquee-motion" aria-hidden="true">
-      {MARQUEE_ITEMS.map((item) => (
-        <span key={item} className="mx-10 flex items-center gap-10">
-          <span className="font-display text-2xl italic text-strong md:text-3xl">{item}</span>
-          <Waves className="h-5 w-5 text-brand" aria-hidden="true" />
-        </span>
-      ))}
-    </Marquee>
-    <p className="editorial-marquee-static text-center font-display text-2xl italic text-strong">{MARQUEE_ITEMS.join(" · ")}</p>
-  </div>
-);
+const EditorialMarquee = () => {
+  const [paused, setPaused] = useMotionRail();
+  return (
+    <div className="editorial-band border-y border-[var(--accent)]/10 bg-[var(--secondary)]" data-testid="editorial-marquee">
+      <MotionRail
+        paused={paused}
+        variant="editorial"
+        label="SurfKarnataka highlights"
+        items={MARQUEE_ITEMS}
+        renderItem={(item) => (
+          <li key={item} className="motion-rail__editorial-item font-display text-2xl italic text-[#2a1a0e] md:text-3xl">
+            {item}<Waves className="h-5 w-5 shrink-0" aria-hidden="true" />
+          </li>
+        )}
+      />
+      <MotionRailControl paused={paused} onToggle={() => setPaused(!paused)} label="highlights" className="editorial-band__control border-[#2a1a0e]/40 bg-[#ffe4a5] text-[#2a1a0e] focus-visible:outline-[#2a1a0e]" />
+    </div>
+  );
+};
 
 const Intro = () => (
   <section className="relative overflow-hidden py-14 md:py-20">

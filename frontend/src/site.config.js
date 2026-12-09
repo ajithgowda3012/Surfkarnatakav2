@@ -217,13 +217,15 @@ export const GALLERY = [
 // Genuine Google reviews (transcribed from the Google Business profile).
 // Add more as { name, initial, time, text }.
 export const GOOGLE_REVIEWS_URL =
-  "https://www.google.com/maps/search/Surf+Karnataka+Gokarna";
+  "https://www.google.com/maps/place/Surf+Karnataka+%7C+Gokarna+Surf+School/@14.5690778,74.2682466,14z/data=!4m12!1m2!2m1!1sSurf+Karnataka+Gokarna!3m8!1s0x3bbe81af400b1043:0xd56981dd1de417cc!8m2!3d14.5690778!4d74.3042955!9m1!1b1!15sChZTdXJmIEthcm5hdGFrYSBHb2thcm5hWhgiFnN1cmYga2FybmF0YWthIGdva2FybmGSAQtzdXJmX3NjaG9vbOABAA!16s%2Fg%2F11ywpxb8mr?entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D";
 
-export const FEATURED_GOOGLE_REVIEW = {
-  name: "Adarsh Ramajayam",
-  quote: "Krishna was a great trainer, very patient and helpful, and made us feel comfortable in the water.",
-  url: "https://www.google.com/maps/contrib/102860045242557795288/reviews?hl=en-IN",
-};
+// Short excerpts from verified five-star reviews on the school’s public listing.
+export const FEATURED_GOOGLE_REVIEWS = [
+  { name: "Adarsh Ramajayam", rating: 5, quote: "Krishna was a great trainer, very patient and helpful, and made us feel comfortable in the water." },
+  { name: "Arpita Naik", rating: 5, quote: "Not too crowded. … If you want to learn surfing go for it" },
+  { name: "Hashini Senthil", rating: 5, quote: "Best place for beginners" },
+  { name: "Joy", rating: 5, quote: "Very supportive and welcoming crew." },
+];
 
 // ── Instructors ───────────────────────────────────────────────────────────────
 // Add real instructor profiles here ({ name, bio, experience, photo, alt }).
