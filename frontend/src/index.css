@@ -276,11 +276,11 @@
 
 .editorial-band { padding: .55rem 0; }
 .motion-rail { min-width: 0; overflow: hidden; cursor: pointer; }
-.motion-rail__track { display: flex; width: max-content; animation: rail-glide 31s linear infinite; }
-.motion-rail--reviews .motion-rail__track { animation-duration: 46s; }
+.motion-rail__track { --rail-duration: 31s; display: flex; width: max-content; animation: rail-glide var(--rail-duration) linear infinite; }
+.motion-rail--reviews .motion-rail__track { --rail-duration: 46s; }
 @keyframes rail-glide { to { transform: translateX(-25%); } }
-.motion-rail__group { display: flex; flex: 0 0 auto; align-items: stretch; gap: 1rem; padding: 0 1rem 0 0; margin: 0; list-style: none; }
-.motion-rail__editorial-item { display: flex; align-items: center; gap: 1.5rem; white-space: nowrap; padding: .35rem .6rem; }
+.motion-rail__group { display: flex; flex: 0 0 auto; flex-wrap: nowrap; align-items: stretch; gap: 1rem; padding: 0 1rem 0 0; margin: 0; list-style: none; }
+.motion-rail__editorial-item { display: flex; flex: 0 0 auto; align-items: center; gap: 1.5rem; white-space: nowrap; padding: .35rem .6rem; }
 .review-card { flex: 0 0 auto; width: clamp(14rem, 75vw, 20rem); }
 .motion-rail:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
 @media (hover: hover) and (pointer: fine) {
@@ -290,15 +290,16 @@
 .motion-rail[data-paused="true"] .motion-rail__track { animation: none; }
 .motion-rail[data-paused="true"] [data-copy="true"] { display: none; }
 @media (max-width: 767px) {
-  .motion-rail--editorial .motion-rail__track { animation-duration: 25s; }
-  .motion-rail--reviews .motion-rail__track { animation-duration: 34s; }
+  .motion-rail--editorial .motion-rail__track { --rail-duration: 25s; }
+  .motion-rail--reviews .motion-rail__track { --rail-duration: 34s; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .motion-rail [data-copy="true"] { display: none !important; }
-  .motion-rail { cursor: auto; }
-  .motion-rail, .motion-rail[data-paused="true"] { overflow-x: auto; }
-  .motion-rail .motion-rail__track { animation: none !important; }
-  .motion-rail--editorial .motion-rail__track { width: auto; }
-  .motion-rail--editorial .motion-rail__group { flex: 1; flex-wrap: wrap; justify-content: center; gap: .25rem; padding-right: 0; }
-  .motion-rail__editorial-item { font-size: 1.125rem; gap: .35rem; }
+  /* Keep the same single row, but let the visitor swipe it without autoplay. */
+  .motion-rail--reviews, .motion-rail--editorial:not([data-motion="play"]) { overflow-x: auto; cursor: auto; }
+  .motion-rail--reviews [data-copy="true"],
+  .motion-rail--editorial:not([data-motion="play"]) [data-copy="true"] { display: none; }
+  .motion-rail--reviews .motion-rail__track,
+  .motion-rail--editorial:not([data-motion="play"]) .motion-rail__track { animation: none !important; }
+  /* Only explicit activation can opt this strip back into motion. */
+  .motion-rail--editorial[data-motion="play"] .motion-rail__track { animation-duration: var(--rail-duration) !important; }
 }
