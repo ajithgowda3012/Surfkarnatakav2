@@ -1,205 +1,206 @@
-import { Waves, Backpack, CheckCircle2 } from "lucide-react";
+import { Backpack, Check, Waves } from "lucide-react";
 import Seo from "@/components/Seo";
 import HeroBackdrop from "@/components/HeroBackdrop";
-import Reveal from "@/components/Reveal";
 import { WhatsAppButton } from "@/components/Buttons";
 import { EXPERIENCES, TO_CARRY, WE_PROVIDE, formatLessonPrice, img } from "@/site.config";
 import { trackEvent } from "@/lib/analytics";
 
-// Jump-to pills at the top for fast access to any lesson.
-const JumpPills = () => {
-  const jump = (id) => {
-    const el = document.getElementById(id);
-    if (el) {
-      const lenis = window.__lenis;
-      if (lenis) lenis.scrollTo(el, { offset: -110 });
-      else el.scrollIntoView({ behavior: "smooth", block: "start" });
-      trackEvent("lesson_jump", { id });
-    }
-  };
+const pricedLessons = EXPERIENCES.filter((experience) => experience.price != null);
+const enquireOnly = EXPERIENCES.filter((experience) => experience.price == null);
+
+function Price({ experience, compare = false }) {
   return (
-    <div className="mx-auto max-w-7xl px-5 md:px-10">
-      <div className="flex flex-wrap gap-3" role="navigation" aria-label="Jump to a lesson">
-        {EXPERIENCES.map((exp) => (
-          <button
-            key={exp.id}
-            type="button"
-            data-testid={`jump-pill-${exp.id}`}
-            onClick={() => jump(exp.id)}
-            className="rounded-full border border-appborder bg-surface px-5 py-2.5 text-sm font-semibold text-body transition-colors duration-300 hover:border-brand hover:bg-brand hover:text-brand-text"
-          >
-            {exp.name}
-          </button>
-        ))}
-      </div>
+    <div className={compare ? "flex min-w-0 flex-col" : "flex flex-wrap items-baseline gap-x-2 gap-y-0.5"}>
+      <p className={compare ? "text-xl font-semibold leading-tight text-strong md:text-3xl" : "text-2xl font-semibold text-strong"}>
+        {formatLessonPrice(experience.price)}
+      </p>
+      <p className="text-sm leading-snug text-muted">{experience.priceUnit}</p>
     </div>
   );
-};
+}
 
-const ExperienceSection = ({ experience, flip }) => (
-  <section
-    id={experience.id}
-    data-testid={`lesson-section-${experience.id}`}
-    className="scroll-mt-32 border-b border-appborder py-16 last:border-b-0 md:py-20"
-  >
-    <div
-      className={`mx-auto grid max-w-7xl items-start gap-12 px-5 md:grid-cols-2 md:gap-16 md:px-10 ${
-        flip ? "md:[&>*:first-child]:order-2" : ""
-      }`}
-    >
-      <Reveal>
-        <div className="group overflow-hidden rounded-2xl border border-appborder">
-          <img
-            src={img(experience.image, 1400)}
-            alt={experience.alt}
-            loading="lazy"
-            className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-          />
-        </div>
-      </Reveal>
-      <div>
-        <Reveal><p className="eyebrow">{experience.level}</p></Reveal>
-        <Reveal delay={0.1}>
-          <h2 className="mt-4 font-display text-4xl font-medium tracking-tight text-strong md:text-5xl">
-            {experience.name}
+function LessonComparison() {
+  return (
+    <nav aria-labelledby="compare-lessons-title" className="bg-surface py-6 md:py-10">
+      <div className="site-shell">
+        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 md:mb-5">
+          <h2 id="compare-lessons-title" className="font-display text-2xl font-semibold leading-tight text-strong md:text-4xl">
+            Compare surf lessons
           </h2>
-        </Reveal>
-        <Reveal delay={0.15}>
-          <p className="mt-6 text-base leading-relaxed text-body md:text-lg">
-            {experience.description}
-          </p>
-        </Reveal>
-        {experience.price != null && (
-          <Reveal delay={0.2}>
-            <div className="mt-5 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-              <p className="text-2xl font-semibold text-strong">{formatLessonPrice(experience.price)} <span className="text-sm font-medium text-body">{experience.priceUnit}</span></p>
-            </div>
-            <h3 className="mt-5 text-base font-semibold text-strong">What you’ll practise</h3>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-body">
-              {experience.includes.map((item) => <li key={item}>{item}</li>)}
-            </ul>
-          </Reveal>
-        )}
-        <Reveal delay={0.25}>
-          <div className="mt-8">
-            <WhatsAppButton
-              experience={experience}
-              label={`Enquire About ${experience.name}`}
-              source={`lessons_page_${experience.id}`}
-              testId={`wa-enquire-${experience.id}`}
-              className="px-7 py-3.5"
-            />
-            <p className="mt-4 max-w-md text-xs leading-relaxed text-muted">
-              {experience.price != null
-                ? "Ask us on WhatsApp to confirm availability, the meeting point, and what to bring. Your booking isn't confirmed until we reply."
-                : "Ask us on WhatsApp for availability, session details, and pricing. Your booking isn't confirmed until we reply."}
-            </p>
-          </div>
-        </Reveal>
+          <a href="#more-surf-options" className="inline-flex min-h-11 items-center text-sm font-semibold text-brand underline underline-offset-4">
+            Other options
+          </a>
+        </div>
+        <ul className="grid gap-2.5 md:grid-cols-3 md:gap-4">
+          {pricedLessons.map((experience) => (
+            <li key={experience.id} className="min-w-0">
+              <a
+                href={`#${experience.id}`}
+                data-testid={`jump-pill-${experience.id}`}
+                onClick={() => trackEvent("lesson_jump", { id: experience.id })}
+                className="group grid h-full min-h-[4.5rem] grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] items-center gap-2 rounded-xl border border-appborder bg-app px-3 py-2.5 transition-colors hover:border-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:px-4 md:grid-cols-1 md:gap-4 md:rounded-2xl md:p-5"
+              >
+                <div className="min-w-0">
+                  <span className="block font-display text-[1.4rem] font-semibold leading-none text-strong md:text-3xl">{experience.name}</span>
+                  <span className="mt-1 block text-sm font-medium leading-tight text-brand group-hover:underline">
+                    View details<span className="sr-only"> for {experience.name}</span>
+                  </span>
+                </div>
+                <Price experience={experience} compare />
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
-    </div>
-  </section>
-);
+    </nav>
+  );
+}
 
-const Essentials = () => (
-  <section className="bg-surface py-16 md:py-20">
-    <div className="mx-auto max-w-7xl px-5 md:px-10">
-      <Reveal><p className="eyebrow">Good to Know</p></Reveal>
-      <Reveal delay={0.1}>
-        <h2 className="mt-5 max-w-2xl font-display text-4xl font-medium leading-tight tracking-tight text-strong md:text-5xl">
-          What to Carry, What We Provide.
-        </h2>
-      </Reveal>
-      <div className="mt-12 grid gap-8 md:grid-cols-2">
-        <Reveal delay={0.1} className="h-full">
-          <div className="h-full rounded-2xl border border-appborder bg-app p-8">
-            <div className="flex items-center gap-3">
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-brand text-brand-text">
-                <Backpack className="h-5 w-5" />
-              </span>
-              <h3 className="font-display text-2xl font-medium tracking-tight text-strong">You bring</h3>
-            </div>
-            <ul className="mt-6 space-y-3">
-              {TO_CARRY.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-base text-body">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand" aria-hidden="true" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Reveal>
-        <Reveal delay={0.2} className="h-full">
-          <div className="h-full rounded-2xl border border-appborder bg-app p-8">
-            <div className="flex items-center gap-3">
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[var(--accent)] text-[var(--accent-text)]">
-                <Waves className="h-5 w-5" />
-              </span>
-              <h3 className="font-display text-2xl font-medium tracking-tight text-strong">We provide</h3>
-            </div>
-            <ul className="mt-6 space-y-3">
-              {WE_PROVIDE.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-base text-body">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand" aria-hidden="true" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Reveal>
+function LessonCard({ experience }) {
+  return (
+    <article
+      id={experience.id}
+      tabIndex={-1}
+      aria-labelledby={`lesson-title-${experience.id}`}
+      data-testid={`lesson-section-${experience.id}`}
+      className="grid scroll-mt-28 overflow-hidden rounded-2xl border border-appborder bg-surface md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
+    >
+      <img
+        src={img(experience.image, 1050)}
+        srcSet={`${img(experience.image, 600)} 600w, ${img(experience.image, 1050)} 1050w`}
+        sizes="(min-width: 768px) 40vw, 100vw"
+        alt={experience.alt}
+        loading="lazy"
+        width="1050"
+        height="700"
+        className="aspect-[16/8] w-full object-cover md:aspect-auto md:h-full"
+      />
+      <div className="min-w-0 p-4 sm:p-5 md:p-7 lg:p-9">
+        <p className="text-sm font-semibold text-brand">{experience.level}</p>
+        <h3 id={`lesson-title-${experience.id}`} className="mt-1 font-display text-3xl font-semibold leading-tight text-strong md:text-5xl">
+          {experience.name}
+        </h3>
+        <div className="mt-1"><Price experience={experience} /></div>
+        <p className="mt-3 max-w-xl text-base leading-relaxed text-body">{experience.description}</p>
+        <p className="mt-4 font-semibold text-strong">What you’ll practise</p>
+        <ul className="mt-2 space-y-1.5 text-sm leading-relaxed text-body">
+          {experience.includes.map((item) => (
+            <li key={item} className="flex items-start gap-2">
+              <Check aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+        <WhatsAppButton
+          experience={experience}
+          label="Check availability on WhatsApp"
+          source={`lessons_page_${experience.id}`}
+          testId={`wa-enquire-${experience.id}`}
+          className="mt-5 min-h-12 w-full text-center sm:w-auto"
+        />
       </div>
-      <Reveal delay={0.25}>
-        <p className="mt-8 text-sm text-muted">
-          Essentials are indicative — we'll confirm exactly what to bring for your session on WhatsApp.
-        </p>
-      </Reveal>
+    </article>
+  );
+}
+
+function OtherOptions() {
+  return (
+    <section id="more-surf-options" tabIndex={-1} aria-labelledby="other-options-title" className="scroll-mt-28 border-y border-appborder bg-surface py-9 md:py-14">
+      <div className="site-shell">
+        <h2 id="other-options-title" className="font-display text-3xl font-semibold leading-tight text-strong md:text-5xl">More options by enquiry</h2>
+        <p className="mt-2 max-w-xl text-base leading-relaxed text-body">Ask us for availability, pricing, and session details for these options.</p>
+        <div className="mt-5 grid gap-3 md:grid-cols-3 md:gap-4">
+          {enquireOnly.map((experience) => (
+            <article
+              key={experience.id}
+              id={experience.id}
+              tabIndex={-1}
+              data-testid={`lesson-section-${experience.id}`}
+              aria-labelledby={`lesson-title-${experience.id}`}
+              className="flex min-w-0 scroll-mt-28 flex-col rounded-2xl border border-appborder bg-app p-4 sm:p-5"
+            >
+              <p className="text-sm font-semibold leading-snug text-brand">{experience.level}</p>
+              <h3 id={`lesson-title-${experience.id}`} className="mt-1 font-display text-2xl font-semibold leading-tight text-strong md:text-3xl">
+                {experience.name}
+              </h3>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-body">{experience.description}</p>
+              <WhatsAppButton
+                experience={experience}
+                label="Enquire on WhatsApp"
+                source={`lessons_page_${experience.id}`}
+                testId={`wa-enquire-${experience.id}`}
+                tone="outline"
+                className="mt-4 min-h-12 w-full text-center xl:w-fit"
+              />
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function EssentialsList({ icon: Icon, title, items }) {
+  return (
+    <div className="rounded-2xl border border-appborder bg-surface p-4 sm:p-6">
+      <div className="flex items-center gap-2.5">
+        <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-brand" />
+        <h3 className="font-display text-2xl font-semibold leading-tight text-strong">{title}</h3>
+      </div>
+      <ul className="mt-3 space-y-2 text-sm leading-relaxed text-body">
+        {items.map((item) => (
+          <li key={item} className="flex items-start gap-2">
+            <Check aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+            {item}
+          </li>
+        ))}
+      </ul>
     </div>
-  </section>
-);
+  );
+}
 
 const Lessons = () => (
   <>
     <Seo page="/lessons" />
-    <section className="photo-hero pb-16 pt-40 md:pb-20 md:pt-56">
+    <section className="photo-hero pb-7 pt-[6.75rem] sm:pb-10 sm:pt-32 md:pb-12 md:pt-36">
       <HeroBackdrop scene="lessons" />
-      <div className="relative mx-auto max-w-7xl px-5 md:px-10">
-        <Reveal><p className="eyebrow text-[var(--secondary)]">Surf Lessons in Gokarna</p></Reveal>
-        <Reveal delay={0.1}>
-          <h1 className="mt-6 max-w-3xl font-display text-5xl font-medium leading-[0.92] tracking-tight md:text-7xl">
-            Surfing Experiences for Every Level.
-          </h1>
-        </Reveal>
-        <Reveal delay={0.2}>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/90 md:text-lg">
-            Compare a first surf lesson with our 3-day and 5-day courses.
-            Ask us on WhatsApp about availability and other lesson options.
-          </p>
-        </Reveal>
-        <Reveal delay={0.3}>
-          <div className="mt-8 flex items-center gap-2 text-sm text-white/80">
-            <Waves className="h-4 w-4 text-[var(--secondary)]" aria-hidden="true" />
-            Gokarna · Karnataka · Arabian Sea
-          </div>
-        </Reveal>
+      <div className="site-shell relative">
+        <p className="text-xs font-bold uppercase tracking-[0.21em] text-gold sm:text-sm">Gokarna, Karnataka</p>
+        <h1 className="mt-3 max-w-3xl font-display text-[clamp(2.6rem,8.5vw,5rem)] font-semibold leading-[0.95] tracking-tight">
+          Surf lessons in Gokarna
+        </h1>
+        <p className="mt-3 max-w-xl text-base leading-relaxed text-white/90 md:text-lg">
+          Try your first surf lesson or build your skills with a 3-day or 5-day course.
+        </p>
       </div>
     </section>
 
-    <div className="pt-10">
-      <JumpPills />
-    </div>
+    <LessonComparison />
 
-    {EXPERIENCES.filter((exp) => exp.price != null).map((exp, i) => (
-      <ExperienceSection key={exp.id} experience={exp} flip={i % 2 === 1} />
-    ))}
-    <div className="mx-auto max-w-7xl px-5 pt-12 md:px-10">
-      <h2 className="font-display text-3xl font-medium text-strong">More options by enquiry</h2>
-      <p className="mt-2 text-body">Contact us to confirm availability, pricing, and session details.</p>
-    </div>
-    {EXPERIENCES.filter((exp) => exp.price == null).map((exp, i) => (
-      <ExperienceSection key={exp.id} experience={exp} flip={i % 2 === 1} />
-    ))}
+    <section aria-labelledby="lesson-details-title" className="py-9 md:py-14">
+      <div className="site-shell">
+        <h2 id="lesson-details-title" className="font-display text-3xl font-semibold leading-tight text-strong md:text-5xl">What each lesson covers</h2>
+        <p className="mb-5 mt-2 max-w-xl text-base leading-relaxed text-body md:mb-7">
+          Ask us on WhatsApp to confirm availability and the meeting point before booking.
+        </p>
+        <div className="grid gap-4 md:gap-6">
+          {pricedLessons.map((experience) => <LessonCard key={experience.id} experience={experience} />)}
+        </div>
+      </div>
+    </section>
 
-    <Essentials />
+    <OtherOptions />
+
+    <section aria-labelledby="surf-essentials-title" className="py-9 md:py-14">
+      <div className="site-shell">
+        <h2 id="surf-essentials-title" className="font-display text-3xl font-semibold leading-tight text-strong md:text-5xl">Before you head out</h2>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 md:mt-6 md:gap-4">
+          <EssentialsList icon={Backpack} title="You bring" items={TO_CARRY} />
+          <EssentialsList icon={Waves} title="We provide" items={WE_PROVIDE} />
+        </div>
+        <p className="mt-4 text-sm leading-relaxed text-muted">We’ll confirm what to bring for your lesson on WhatsApp.</p>
+      </div>
+    </section>
   </>
 );
 

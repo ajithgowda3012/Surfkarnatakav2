@@ -30,7 +30,7 @@ const Hero = () => {
   const heroSrc = dark ? IMAGES.heroDark : IMAGES.hero;
 
   return (
-    <section ref={ref} className="noise relative flex min-h-[min(90svh,45rem)] items-end overflow-hidden bg-[var(--accent)]">
+    <section ref={ref} className="noise relative flex min-h-[min(72svh,36rem)] md:min-h-[min(90svh,45rem)] items-end overflow-hidden bg-[var(--accent)]">
       <motion.div style={reduceMotion ? undefined : { y, scale }} className="absolute inset-0">
         <img
           key={heroSrc}
@@ -44,16 +44,16 @@ const Hero = () => {
       </motion.div>
       <div className="absolute inset-0 bg-black/45" aria-hidden="true" />
       <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-black/50 to-transparent" aria-hidden="true" />
-      <div className="relative mx-auto w-full max-w-7xl px-5 pb-12 pt-32 md:px-10 md:pb-20 md:pt-40">
-        <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-amber-200 md:text-sm">
+      <div className="site-shell relative pb-9 pt-24 sm:pb-12 sm:pt-28 md:pb-20 md:pt-40">
+        <p className="mb-3 max-w-[28ch] text-xs font-bold uppercase tracking-[0.17em] md:max-w-none md:tracking-[0.23em] text-amber-200 md:text-sm">
           Beginner-friendly surf lessons in Gokarna
         </p>
-        <h1 className="font-display text-5xl font-medium leading-[0.92] tracking-tight text-white sm:text-7xl md:text-8xl">
+        <h1 className="site-hero-title font-display font-semibold text-white">
           <span className="block">Find Your Wave.</span>
           <span className="block">Discover Your</span>
           <span className="block">Freedom.</span>
         </h1>
-        <div className="mt-7 flex flex-wrap items-center gap-3">
+        <div className="mt-5 flex flex-wrap items-center gap-2.5 md:mt-7 md:gap-3">
           <WhatsAppButton
             label="Check availability on WhatsApp"
             source="hero"
@@ -88,12 +88,12 @@ const EditorialMarquee = () => (
  );
 
 const Intro = () => (
-  <section className="relative overflow-hidden py-14 md:py-20">
-    <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 md:grid-cols-12 md:px-10">
+  <section className="relative overflow-hidden site-section">
+    <div className="site-shell grid items-center gap-7 md:grid-cols-12 md:gap-12">
       <div className="md:col-span-7">
         <Reveal><p className="eyebrow">Welcome to SurfKarnataka</p></Reveal>
         <Reveal delay={0.1}>
-          <h2 className="mt-5 font-display text-4xl font-medium leading-tight tracking-tight text-strong md:text-5xl">
+          <h2 className="mt-3 font-display text-[2rem] sm:text-4xl font-medium leading-tight tracking-tight text-strong md:text-5xl">
             Your Surfing Journey Starts Here.
           </h2>
         </Reveal>
@@ -126,11 +126,11 @@ const Intro = () => (
 const Experiences = () => {
   const [openId, setOpenId] = useState(EXPERIENCES[0].id);
   return (
-    <section className="bg-surface py-14 md:py-20">
-      <div className="mx-auto max-w-7xl px-5 md:px-10">
+    <section className="bg-surface site-section">
+      <div className="site-shell">
         <Reveal><p className="eyebrow">Surfing Experiences</p></Reveal>
         <Reveal delay={0.1}>
-          <h2 className="mt-5 max-w-xl font-display text-4xl font-medium leading-tight tracking-tight text-strong md:text-5xl">
+          <h2 className="mt-3 max-w-xl font-display text-[2rem] sm:text-4xl font-medium leading-tight tracking-tight text-strong md:text-5xl">
             Choose How You Want to Surf.
           </h2>
         </Reveal>
@@ -154,7 +154,7 @@ const Experiences = () => {
                       setOpenId(open ? "" : exp.id);
                       trackEvent("experience_pill_toggle", { experience: exp.name });
                     }}
-                    className="flex w-full items-center justify-between gap-4 rounded-full px-6 py-4 text-left md:px-8"
+                    className="flex w-full items-center justify-between gap-3 rounded-full px-4 py-4 text-left md:px-8"
                   >
                     <span className="flex items-center gap-4">
                       <span className={`font-display text-xl italic ${open ? "text-brand" : "text-muted"}`}>
@@ -179,7 +179,7 @@ const Experiences = () => {
                         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                         className="overflow-hidden"
                       >
-                        <div className="grid gap-6 px-6 pb-6 pt-2 md:grid-cols-2 md:px-8 md:pb-8">
+                        <div className="grid gap-5 px-4 pb-5 pt-2 md:grid-cols-2 md:px-8 md:pb-8">
                           <div className="overflow-hidden rounded-xl">
                             <img
                               src={img(exp.image, 900)}
@@ -241,18 +241,18 @@ const Experiences = () => {
 };
 
 const Journey = () => (
-  <section className="py-14 md:py-20">
-    <div className="mx-auto max-w-7xl px-5 md:px-10">
+  <section className="site-section">
+    <div className="site-shell">
       <Reveal><p className="eyebrow">How You'll Learn</p></Reveal>
       <Reveal delay={0.1}>
-        <h2 className="mt-5 max-w-2xl font-display text-4xl font-medium leading-tight tracking-tight text-strong md:text-5xl">
+        <h2 className="mt-3 max-w-2xl font-display text-[2rem] sm:text-4xl font-medium leading-tight tracking-tight text-strong md:text-5xl">
           From the Sand to Your First Ride.
         </h2>
       </Reveal>
-      <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:mt-10 lg:grid-cols-5 lg:gap-5">
         {LEARNING_JOURNEY.map((step, i) => (
           <Reveal key={step.title} delay={0.06 * i} className="h-full">
-            <div data-testid={`journey-step-${i + 1}`} className="journey-photo-card flex h-full flex-col rounded-2xl border border-appborder p-6 transition-colors duration-300 hover:border-brand">
+            <div data-testid={`journey-step-${i + 1}`} className="journey-photo-card flex h-full flex-col rounded-2xl border border-appborder p-4 md:p-5 transition-colors duration-300 hover:border-brand">
               <img className="journey-photo-card__image" src={`/assets/scenes/journey-${i + 1}.webp`} alt="" width="520" height="455" loading="lazy" decoding="async" />
               <span className="relative font-display text-4xl italic text-[#ffbf86]">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="relative mt-4 font-display text-xl font-medium leading-snug tracking-tight text-[#fff8ee]">{step.title}</h3>

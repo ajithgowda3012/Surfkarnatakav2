@@ -20,7 +20,7 @@ module.exports = {
         appborder: "var(--border)",
       },
       fontFamily: {
-        display: ['"Cormorant Garamond"', "Georgia", "serif"],
+        display: ['"Fraunces"', "Georgia", "serif"],
         sans: ["Manrope", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       borderRadius: {

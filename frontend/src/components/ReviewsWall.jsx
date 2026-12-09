@@ -4,8 +4,8 @@ import { FEATURED_GOOGLE_REVIEWS, GOOGLE_REVIEWS_URL } from "@/site.config";
 
 const ReviewsWall = () => {
   return (
-    <section className="border-y border-appborder bg-app py-14 md:py-20" data-testid="reviews-section" aria-labelledby="surf-reviews-heading">
-      <div className="mx-auto max-w-7xl px-5 md:px-10">
+    <section className="border-y border-appborder bg-app site-section" data-testid="reviews-section" aria-labelledby="surf-reviews-heading">
+      <div className="site-shell">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="eyebrow">What surfers say</p>

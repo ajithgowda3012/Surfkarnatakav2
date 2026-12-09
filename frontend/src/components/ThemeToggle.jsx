@@ -10,7 +10,7 @@ const ThemeToggle = ({ scrolled = false }) => {
       data-testid="theme-toggle-button"
       onClick={toggleTheme}
       aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
-      className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-300 hover:scale-105 ${
+      className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-all duration-300 hover:scale-105 ${
         scrolled
           ? "border-appborder bg-surface text-strong"
           : "border-white/25 bg-white/10 text-[#F4EFE6]"

@@ -23,10 +23,10 @@ const Header = () => {
       initial={{ y: "-130%" }}
       animate={{ y: "0%" }}
       transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-x-0 top-4 z-50 flex justify-center px-4 md:top-6"
+      className="site-nav-position fixed inset-x-0 z-50 flex justify-center"
     >
       <div
-        className={`flex w-fit items-center gap-2 rounded-full border py-1.5 pl-1.5 pr-1.5 backdrop-blur-2xl transition-all duration-500 md:gap-3 md:py-2 md:pl-2 md:pr-2 ${
+        className={`site-nav-pill flex w-fit max-w-full items-center gap-1 rounded-full border p-1.5 backdrop-blur-2xl transition-all duration-500 md:gap-3 md:py-2 md:pl-2 md:pr-2 ${
           scrolled
             ? "border-appborder bg-app/85 shadow-[0_10px_44px_-12px_rgba(4,47,75,0.4)]"
             : "border-white/20 bg-[var(--accent-deep)]/40 shadow-[0_10px_44px_-12px_rgba(0,0,0,0.55)]"
@@ -42,7 +42,7 @@ const Header = () => {
         </Link>
 
         <nav
-          className="flex items-center gap-1 md:gap-2"
+          className="flex min-w-0 items-center gap-0.5 md:gap-2"
           aria-label="Main navigation"
         >
           {NAV_LINKS.map((l) => {
@@ -55,14 +55,15 @@ const Header = () => {
                 key={l.to}
                 to={l.to}
                 data-testid={`nav-${l.label.toLowerCase().replace(/\s+/g, "-")}`}
-                className={`relative rounded-full px-3 py-2 text-xs font-semibold tracking-wide transition-colors duration-300 md:px-4 md:text-sm ${
+                aria-current={active ? "page" : undefined}
+                className={`relative inline-flex min-h-11 items-center rounded-full px-2 text-xs font-bold sm:px-3 transition-colors duration-300 md:px-4 md:text-sm ${
                   active
                     ? scrolled
                       ? "text-strong"
                       : "text-white"
                     : scrolled
                       ? "text-muted hover:text-strong"
-                      : "text-white/75 hover:text-white"
+                      : "text-white/90 hover:text-white"
                 }`}
               >
                 {active && (

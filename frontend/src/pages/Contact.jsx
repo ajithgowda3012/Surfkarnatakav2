@@ -14,7 +14,7 @@ import { BUSINESS, EXPERIENCES, waLink, bookingMessage } from "@/site.config";
 import { trackEvent } from "@/lib/analytics";
 
 const inputClass =
-  "w-full rounded-xl border border-appborder bg-surface px-4 py-3.5 text-sm text-strong placeholder:text-muted focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/15";
+  "min-w-0 w-full rounded-xl border border-appborder bg-surface px-4 py-3.5 text-base text-strong placeholder:text-muted focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/15";
 
 const schoolDate = (now = new Date()) => {
   const parts = new Intl.DateTimeFormat("en-CA", {
@@ -74,17 +74,17 @@ const Contact = () => {
     <>
       <Seo page="/contact" />
 
-      <section className="photo-hero pb-20 pt-40 md:pb-28 md:pt-56">
+      <section className="photo-hero pb-11 pt-32 md:pb-24 md:pt-48">
         <HeroBackdrop scene="contact" />
-        <div className="relative mx-auto max-w-7xl px-5 md:px-10">
+        <div className="site-shell relative">
           <Reveal><p className="eyebrow text-[var(--secondary)]">Contact</p></Reveal>
           <Reveal delay={0.1}>
-            <h1 className="mt-6 max-w-3xl font-display text-5xl font-medium leading-[0.92] tracking-tight md:text-7xl">
+            <h1 className="site-hero-title site-hero-title--inner mt-4 max-w-3xl font-display font-semibold">
               Let's Get You Into The Water.
             </h1>
           </Reveal>
           <Reveal delay={0.2}>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/85 md:text-lg">
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/85 md:text-lg">
               Questions about lessons or conditions this week? Reach out — we
               reply personally, usually on WhatsApp.
             </p>
@@ -92,8 +92,8 @@ const Contact = () => {
         </div>
       </section>
 
-      <section className="py-20 md:py-32">
-        <div className="mx-auto grid max-w-7xl gap-16 px-5 md:px-10 lg:grid-cols-2 lg:gap-20">
+      <section className="site-section">
+        <div className="site-shell grid gap-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12 xl:gap-16">
           <div>
             <Reveal>
               <h2 className="font-display text-3xl font-medium tracking-tight text-strong md:text-4xl">
@@ -108,12 +108,12 @@ const Contact = () => {
               </address>
             </Reveal>
             <Reveal delay={0.15}>
-              <div className="mt-10 grid gap-4 sm:grid-cols-2">
+              <div className="mt-5 grid gap-2 sm:grid-cols-2 sm:gap-4">
                 <a
                   href={BUSINESS.phoneHref}
                   data-testid="contact-call-btn"
                   onClick={() => trackEvent("call_click", { source: "contact_page" })}
-                  className="flex items-center gap-4 rounded-2xl border border-appborder bg-surface p-5 transition-colors duration-300 hover:border-[var(--accent)]"
+                  className="flex items-center gap-3 rounded-2xl border border-appborder bg-surface p-3.5 sm:p-5 transition-colors duration-300 hover:border-[var(--accent)]"
                 >
                   <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] text-white">
                     <Phone className="h-5 w-5" />
@@ -127,7 +127,7 @@ const Contact = () => {
                   href={waLink(bookingMessage("surfing"))}
                   data-testid="contact-whatsapp-btn"
                   onClick={() => trackEvent("whatsapp_click", { source: "contact_page" })}
-                  className="flex items-center gap-4 rounded-2xl border border-appborder bg-surface p-5 transition-colors duration-300 hover:border-[var(--accent)]"
+                  className="flex items-center gap-3 rounded-2xl border border-appborder bg-surface p-3.5 sm:p-5 transition-colors duration-300 hover:border-[var(--accent)]"
                 >
                   <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white">
                     <MessageCircle className="h-5 w-5" />
@@ -142,7 +142,7 @@ const Contact = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   data-testid="contact-instagram-btn"
-                  className="flex items-center gap-4 rounded-2xl border border-appborder bg-surface p-5 transition-colors duration-300 hover:border-[var(--accent)]"
+                  className="flex items-center gap-3 rounded-2xl border border-appborder bg-surface p-3.5 sm:p-5 transition-colors duration-300 hover:border-[var(--accent)]"
                 >
                   <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand text-white">
                     <Instagram className="h-5 w-5" />
@@ -157,7 +157,7 @@ const Contact = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   data-testid="contact-directions-btn"
-                  className="flex items-center gap-4 rounded-2xl border border-appborder bg-surface p-5 transition-colors duration-300 hover:border-[var(--accent)]"
+                  className="flex items-center gap-3 rounded-2xl border border-appborder bg-surface p-3.5 sm:p-5 transition-colors duration-300 hover:border-[var(--accent)]"
                 >
                   <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--secondary)] text-strong">
                     <MapPin className="h-5 w-5" />
@@ -181,7 +181,7 @@ const Contact = () => {
               </a>
             </Reveal>
             <Reveal delay={0.25}>
-              <div className="mt-10 overflow-hidden rounded-2xl border border-appborder">
+              <div className="mt-5 overflow-hidden md:mt-8 rounded-2xl border border-appborder">
                 <iframe
                   title="Map showing SurfKarnataka in Gokarna, Karnataka"
                   src={BUSINESS.mapsEmbed}
@@ -197,7 +197,7 @@ const Contact = () => {
 
           <div>
             <Reveal delay={0.1}>
-              <form data-testid="contact-form" onSubmit={handleSubmit} className="rounded-2xl border border-appborder bg-surface p-7 md:p-10">
+              <form data-testid="contact-form" onSubmit={handleSubmit} className="min-w-0 rounded-2xl border border-appborder bg-surface p-4 sm:p-6 md:p-8">
                 <h2 className="font-display text-3xl font-medium tracking-tight text-strong">
                   Plan Your Session
                 </h2>
@@ -205,7 +205,7 @@ const Contact = () => {
                   Add any details you know. The form opens a draft in WhatsApp; nothing
                   is sent to the school until you tap Send there.
                 </p>
-                <div className="mt-8 grid gap-5 sm:grid-cols-2">
+                <div className="mt-5 grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
                   <div>
                     <label htmlFor="cf-name" className="mb-2 block text-xs font-semibold uppercase tracking-[0.2em] text-muted">Your Name (optional)</label>
                     <input id="cf-name" data-testid="form-name-input" type="text" autoComplete="name" maxLength={80} value={form.name} onChange={set("name")} placeholder="Full name" className={inputClass} />
@@ -236,9 +236,9 @@ const Contact = () => {
                 <button
                   type="submit"
                   data-testid="form-submit-btn"
-                  className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-8 py-4 text-sm font-semibold text-white transition-colors duration-300 hover:bg-[var(--accent-deep)] sm:w-auto"
+                  className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-4 py-4 text-sm sm:px-8 font-semibold text-white transition-colors duration-300 hover:bg-[var(--accent-deep)] sm:w-auto"
                 >
-                  <Send className="h-4 w-4" aria-hidden="true" /> Open WhatsApp draft
+                  <Send className="h-4 w-4 shrink-0" aria-hidden="true" /> Open WhatsApp draft
                 </button>
                 <p className="mt-4 text-xs leading-relaxed text-muted">
                   This is an enquiry, not a confirmed booking. If WhatsApp doesn’t open, call{" "}

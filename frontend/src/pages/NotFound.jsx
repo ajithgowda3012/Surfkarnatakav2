@@ -7,7 +7,7 @@ const NotFound = () => (
   <>
     <Seo page="/404" />
     <section className="noise relative flex min-h-[80svh] items-center overflow-hidden bg-[var(--accent)] pt-20 text-white">
-      <div className="mx-auto max-w-7xl px-5 py-24 md:px-10">
+      <div className="site-shell py-24">
         <Waves className="h-10 w-10 text-[var(--secondary)]" aria-hidden="true" />
         <h1 className="mt-8 max-w-2xl font-display text-5xl font-medium leading-[0.95] tracking-tight md:text-7xl">
           This Wave Slipped Past.
