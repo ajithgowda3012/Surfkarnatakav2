@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* SurfKarnataka — light theme (logo: sunset red/orange + warm gold, warm sand base) */
+    --background: #faf5ea;
+    --surface: #fffdf7;
+    --border: #ece0c8;
+    --text: #5c4517;
+    --text-strong: #1c0d0d;
+    --text-muted: #7a6a4f;
+    --primary: #bd3e1c;
+    --primary-hover: #a63113;
+    --primary-text: #ffffff;
+    --secondary: #f0a202;
+    --accent: #7c1010;
+    --accent-deep: #560000;
+    --accent-text: #faf5ea;
+    --sand: #f0a202;
+    --cream: #faf5ea;
+    --on-dark: #f7ecda;
+    --on-dark-muted: #d9b8a6;
+    --dark-surface: #1e0707;
+  }
+
+  .dark {
+    --background: #180404;
+    --surface: #260a0a;
+    --border: #3d1414;
+    --text: #f7ecda;
+    --text-strong: #f7ecda;
+    --text-muted: #d9b8a6;
+    --primary: #ff825e;
+    --primary-hover: #ff9b7c;
+    --primary-text: #1c0d0d;
+    --secondary: #f0a202;
+    --accent: #8b0000;
+    --accent-deep: #4d0000;
+    --accent-text: #f7ecda;
+    --sand: #f0a202;
+    --cream: #faf5ea;
+    --on-dark: #f7ecda;
+    --on-dark-muted: #d9b8a6;
+    --dark-surface: #260a0a;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  body {
+    background-color: var(--background);
+    color: var(--text);
+    font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+  ::selection {
+    background: var(--secondary);
+    color: #1c0d0d;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Cormorant Garamond", Georgia, serif;
+  }
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: var(--primary);
+  }
+  @media (min-width: 768px) {
+    .eyebrow {
+      font-size: 0.875rem;
+    }
+  }
+  .bg-app {
+    background-color: var(--background);
+  }
+  .bg-surface {
+    background-color: var(--surface);
+  }
+  .bg-accent-section {
+    background-color: var(--accent);
+  }
+  .text-body {
+    color: var(--text);
+  }
+  .text-strong {
+    color: var(--text-strong);
+  }
+  .text-muted {
+    color: var(--text-muted);
+  }
+  .text-brand {
+    color: var(--primary);
+  }
+  .border-app {
+    border-color: var(--border);
+  }
+  .noise::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@keyframes wa-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+.wa-pulse {
+  animation: wa-pulse 2.4s ease-out infinite;
+}
+
+@layer base {
+  [data-debug-wrapper="true"] {
+    display: contents !important;
+  }
+
+  [data-debug-wrapper="true"] > * {
+    margin-left: inherit;
+    margin-right: inherit;
+    margin-top: inherit;
+    margin-bottom: inherit;
+    padding-left: inherit;
+    padding-right: inherit;
+    padding-top: inherit;
+    padding-bottom: inherit;
+    column-gap: inherit;
+    row-gap: inherit;
+    gap: inherit;
+    border-left-width: inherit;
+    border-right-width: inherit;
+    border-top-width: inherit;
+    border-bottom-width: inherit;
+    border-left-style: inherit;
+    border-right-style: inherit;
+    border-top-style: inherit;
+    border-bottom-style: inherit;
+    border-left-color: inherit;
+    border-right-color: inherit;
+    border-top-color: inherit;
+    border-bottom-color: inherit;
+  }
+}
+
+/* A static alternative for visitors who opt out of animation. */
+.editorial-marquee-static { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .editorial-marquee-motion { display: none !important; }
+  .editorial-marquee-static { display: block; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
